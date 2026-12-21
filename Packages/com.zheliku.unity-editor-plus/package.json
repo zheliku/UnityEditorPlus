@@ -1,0 +1,31 @@
+{
+  "name": "com.zheliku.unity-editor-plus",
+  "version": "0.1.0",
+  "displayName": "Unity Editor Plus",
+  "unity": "2022.3",
+  "description": "Inspect components from the Hierarchy, toggle tree branches and share folder colors and icons between Project and Inspector.",
+  "author": {
+    "name": "zheliku",
+    "url": "https://github.com/zheliku"
+  },
+  "dependencies": {
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0"
+  },
+  "keywords": [
+    "hierarchy",
+    "project",
+    "inspector",
+    "folders",
+    "editor"
+  ],
+  "license": "MIT",
+  "documentationUrl": "https://github.com/zheliku/UnityEditorPlus#readme",
+  "changelogUrl": "https://github.com/zheliku/UnityEditorPlus/blob/main/Packages/com.zheliku.unity-editor-plus/CHANGELOG.md",
+  "licensesUrl": "https://github.com/zheliku/UnityEditorPlus/blob/main/LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zheliku/UnityEditorPlus.git",
+    "directory": "Packages/com.zheliku.unity-editor-plus"
+  }
+}

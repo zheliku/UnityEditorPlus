@@ -169,3 +169,10 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Keep small UPM icons available to Git clients without LFS.
+Packages/com.zheliku.unity-editor-plus/Editor/FolderStyles/Icons/*.png -filter -diff -merge -text -lfs
+Docs/Images/*.png -filter -diff -merge -text -lfs
+
+# The demo template also uses a small icon. Keep fresh checkouts self-contained.
+Assets/TutorialInfo/Icons/URP.png -filter -diff -merge -text -lfs

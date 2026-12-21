@@ -1,0 +1,7 @@
+{
+  "name": "UnityEditorPlus.Editor",
+  "rootNamespace": "UnityEditorPlus.Editor",
+  "includePlatforms": [
+    "Editor"
+  ]
+}

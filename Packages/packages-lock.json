@@ -26,7 +26,7 @@
     },
     "com.unity.ext.nunit": {
       "version": "2.1.1",
-      "depth": 4,
+      "depth": 1,
       "source": "builtin",
       "dependencies": {}
     },
@@ -141,7 +141,7 @@
     },
     "com.unity.test-framework": {
       "version": "1.9.0",
-      "depth": 3,
+      "depth": 0,
       "source": "builtin",
       "dependencies": {
         "com.unity.ext.nunit": "2.1.0",
@@ -164,6 +164,15 @@
       "dependencies": {
         "com.unity.modules.ui": "1.0.0",
         "com.unity.modules.imgui": "1.0.0"
+      }
+    },
+    "com.zheliku.unity-editor-plus": {
+      "version": "file:com.zheliku.unity-editor-plus",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.modules.imgui": "1.0.0",
+        "com.unity.modules.uielements": "1.0.0"
       }
     },
     "com.unity.modules.accessibility": {

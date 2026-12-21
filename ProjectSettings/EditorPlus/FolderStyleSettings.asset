@@ -1,0 +1,195 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 53
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e20a0776e54d419ea1cbe7f35ec3296f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEditorPlus.Editor::UnityEditorPlus.Editor.FolderStyles.FolderStyleSettings
+  _folders:
+  - _name: Scripts
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.30588236, g: 0.6901961, b: 0.58431375, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Editor
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.57254905, g: 0.49019608, b: 0.83137256, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Scenes
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.92156863, g: 0.6392157, b: 0.26666668, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Prefabs
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.30588236, g: 0.62352943, b: 0.8745098, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Resources
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.8627451, g: 0.4392157, b: 0.4745098, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Audio
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.81960785, g: 0.48235294, b: 0.7137255, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Textures
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.49803922, g: 0.70980394, b: 0.3529412, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Animations
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.29411766, g: 0.6666667, b: 0.7411765, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Data
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.7411765, g: 0.5686275, b: 0.3529412, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Extensions
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.38431373, g: 0.6156863, b: 0.8666667, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Fonts
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.5411765, g: 0.49803922, b: 0.84313726, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Icons
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.27058825, g: 0.7058824, b: 0.5921569, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Materials
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.9254902, g: 0.5882353, b: 0.34509805, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Meshes
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.23137255, g: 0.6666667, b: 0.6431373, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Plugins
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.7411765, g: 0.54509807, b: 0.85882354, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Project
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.8862745, g: 0.6392157, b: 0.30588236, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Shaders
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.41568628, g: 0.5803922, b: 0.8509804, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Terrains
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.5019608, g: 0.6784314, b: 0.3529412, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Physics
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.30980393, g: 0.6745098, b: 0.80784315, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Flares
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.8509804, g: 0.59607846, b: 0.23137255, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Android
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.45882353, g: 0.6862745, b: 0.38431373, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: iOS
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.42745098, g: 0.6156863, b: 0.85882354, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Windows
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.3254902, g: 0.6156863, b: 0.87058824, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Mac
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.5921569, g: 0.5294118, b: 0.78039217, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: WebGL
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.2627451, g: 0.6784314, b: 0.77254903, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Settings
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.6039216, g: 0.5137255, b: 0.83137256, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: UI
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.81960785, g: 0.48235294, b: 0.7137255, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: Editor Default Resources
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.47058824, g: 0.5921569, b: 0.78431374, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: ModernGameFramework
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.23529412, g: 0.7490196, b: 0.6509804, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
+  - _name: AddressableAssetsData
+    _byFolder: 0
+    _guid:
+    _color: {r: 0.8862745, g: 0.62352943, b: 0.2627451, a: 1}
+    _recursive: 0
+    _icon: {fileID: 0}
