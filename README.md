@@ -21,10 +21,10 @@ Requires Unity 2022.3 or later. Choose one installation method, then open **Edit
 3. Paste the URL below and confirm. Look for **Unity Editor Plus** in the package list.
 
 ```text
-https://github.com/zheliku/UnityEditorPlus.git?path=/Packages/com.zheliku.unity-editor-plus#v0.1.0
+https://github.com/zheliku/UnityEditorPlus.git?path=/Packages/com.zheliku.unity-editor-plus
 ```
 
-The package ID is `com.zheliku.unity-editor-plus`. The `#v0.1.0` suffix pins the release. To upgrade, change this dependency’s tag in `Packages/manifest.json` to a [newer release](https://github.com/zheliku/UnityEditorPlus/releases) and save the file.
+The package ID is `com.zheliku.unity-editor-plus`. A fresh install uses the latest commit on the default branch (`main`). Unity [locks the installed commit](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-git.html#git-locks). To update, add the same URL again in Package Manager.
 
 ### 1.2 Unity asset package
 

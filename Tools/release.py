@@ -59,7 +59,7 @@ def collect_package():
 def installation_url(info):
     repository = info["repository"]
     require(repository["directory"] == "Packages/" + info["name"], "Check the Git package directory")
-    return f'{repository["url"]}?path=/{repository["directory"]}#v{info["version"]}'
+    return f'{repository["url"]}?path=/{repository["directory"]}'
 
 
 def validate(files):
@@ -74,7 +74,9 @@ def validate(files):
     require(icon_guid.encode() in files["Editor/FolderStyles/FolderRule.cs"], "Default icon folder GUID changed")
     git_url = installation_url(info)
     for name in ("README.md", "README.zh-CN.md"):
-        require(git_url in (ROOT / name).read_text(encoding="utf-8"), f"Update the Git URL in {name}")
+        lines = (ROOT / name).read_text(encoding="utf-8").splitlines()
+        require(git_url in lines and not any(git_url + "#" in line for line in lines),
+                f"Use the unversioned Git URL in {name}")
     license_text = (ROOT / "LICENSE.md").read_text(encoding="utf-8").encode()
     require(info["license"] == "MIT" and files["LICENSE.md"] == license_text,
             "Check package and repository licenses")
@@ -205,6 +207,8 @@ def build_unitypackage(files, info, tag=None):
         f"   ```text\n   {git_url}\n   ```\n\n"
         f"2. **Asset package** — Download `{output.name}` below and import it with "
         "**Assets → Import Package → Custom Package**.\n\n"
+        "The Git URL tracks the default branch. To update an existing installation, "
+        "add the same URL again in Package Manager.\n\n"
         "Choose one method. Open **Edit → Project Settings → Editor Plus** to configure the extension."
     )
     (output.parent / "release-notes.md").write_text(instructions + "\n\n" + notes + "\n", encoding="utf-8")

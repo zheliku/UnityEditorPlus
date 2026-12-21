@@ -12,7 +12,7 @@ First standalone release of Unity Editor Plus for Unity 2022.3 and Unity 6.
 - **Folder Styles** — Start with 30 rules. Match by name or folder identity, assign a texture and pass the style to subfolders.
 - **Inspector** — Show the selected folder’s color and badge in its header, including locked inspectors.
 - **Project Settings** — Enable each module separately, adjust shared colors and save settings under `ProjectSettings/EditorPlus/`.
-- **Distribution** — Install the tagged Git package in Package Manager or import the `.unitypackage` from GitHub Releases.
+- **Distribution** — Install the Git package in Package Manager or import the `.unitypackage` from GitHub Releases.
 
 ### Compatibility
 

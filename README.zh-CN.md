@@ -21,10 +21,10 @@
 3. 粘贴以下地址并确认。安装完成后，包列表中会出现 **Unity Editor Plus**。
 
 ```text
-https://github.com/zheliku/UnityEditorPlus.git?path=/Packages/com.zheliku.unity-editor-plus#v0.1.0
+https://github.com/zheliku/UnityEditorPlus.git?path=/Packages/com.zheliku.unity-editor-plus
 ```
 
-包名为 `com.zheliku.unity-editor-plus`。地址中的 `#v0.1.0` 固定了版本。升级时，将 `Packages/manifest.json` 中该依赖的标签改为[新版本](https://github.com/zheliku/UnityEditorPlus/releases)并保存。
+包名为 `com.zheliku.unity-editor-plus`。首次安装会获取默认分支 `main` 的最新提交。Unity 会[锁定已安装的提交](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-git.html#git-locks)。更新时，在 Package Manager 里重新添加上面的地址即可。
 
 ### 1.2 导入 Unity 资源包
 

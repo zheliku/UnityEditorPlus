@@ -51,7 +51,7 @@
 
 ## 五、分发方式
 
-1. Git 安装用 `?path=/Packages/com.zheliku.unity-editor-plus#v0.1.0` 定位 UPM 包。目录内保留可选测试程序集。
+1. Git 安装用 `?path=/Packages/com.zheliku.unity-editor-plus` 定位 UPM 包。安装地址不包含分支、标签或提交号。目录内保留可选测试程序集。
 2. Unity 资源包以 `Assets/UnityEditorPlus` 为根，沿用 UPM 下各项资源的 `.meta`。发布脚本校验 GUID 和归档内容，排除测试、演示及项目配置。
 3. 内置图标通过 `Icons.meta` 的 GUID 定位目录，规则命中后复用纹理。版本信息由设置页常量提供，打包时与清单校验，避免 Assets 安装缺失 UPM 元数据。
 

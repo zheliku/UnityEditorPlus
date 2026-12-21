@@ -132,7 +132,14 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(actual, expected)
             notes = (package.parent / "release-notes.md").read_text(encoding="utf-8")
             self.assertIn(package.name, notes)
-            self.assertIn("#" + tag, notes)
+            self.assertIn(release.installation_url(info), notes)
+            self.assertNotIn("#" + tag, notes)
+
+    def test_git_url_does_not_change_with_versions(self):
+        info = release.validate(release.collect_package())
+        expected = "https://github.com/zheliku/UnityEditorPlus.git?path=/Packages/com.zheliku.unity-editor-plus"
+        self.assertEqual(release.installation_url(info), expected)
+        self.assertEqual(release.installation_url(dict(info, version="2.3.4")), expected)
 
     def test_release_notes_are_limited_to_the_selected_version(self):
         text = b"# Changelog\n\n## [1.0.0] - 2026-12-21\n\nNew\n\n## [0.1.0] - 2026-12-20\n\nOld"

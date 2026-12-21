@@ -4,10 +4,18 @@
 
 ## 安装与发布
 
-- 主安装方式为 Git URL，固定仓库中的 UPM 子目录与版本标签。另一种方式使用 [GitHub Releases](https://github.com/zheliku/UnityEditorPlus/releases) 提供的 Unity 资源包。两个入口指向同一份编辑器源码，使用相同资源 GUID。安装时二选一。
+- 主安装方式为 Git URL，只指定 UPM 子目录，首次安装取默认分支的最新提交。另一种方式使用 [GitHub Releases](https://github.com/zheliku/UnityEditorPlus/releases) 提供的 Unity 资源包。Git 入口跟随默认分支，资源包对应发行标签。两种安装使用相同资源 GUID。安装时二选一。
 - `.unitypackage` 导入到 `Assets/UnityEditorPlus`。包含 Editor、内置图标、包内说明、变更记录和许可证。测试代码、演示场景和用户配置不随资源包分发。资源包导入测试单独加入同版本测试程序集，先核对导入目录中的文件、内容和 GUID，再运行 EditMode。
-- 版本号同时校验 `package.json`、设置页、更新日志和中英文 README 中的 Git URL。由 [Unity package 工作流](../.github/workflows/release.yml) 在拉取请求和主分支推送时执行 Python 测试与打包检查。推送匹配的 `vX.Y.Z` 标签后，发布任务会生成资源包并从对应版本的更新日志生成说明。Unity 编辑器测试在本机单独执行。
-- 本次原始截图、导入记录和测试 XML 保存在本机 `Library/EditorPlus/GitRelease/`。
+- 发布工具分别检查版本号和安装地址。清单、设置页、更新日志与发行标签必须匹配，中英文 README 使用不带版本的 Git URL。由 [Unity package 工作流](../.github/workflows/release.yml) 在拉取请求和主分支推送时执行 Python 测试与打包检查。推送匹配的 `vX.Y.Z` 标签后，发布任务会生成资源包并从对应版本的更新日志生成说明。Unity 编辑器测试在本机单独执行。
+- [v0.1.0 发布任务](https://github.com/zheliku/UnityEditorPlus/actions/runs/50777928391) 的校验和发布均成功。下载 [GitHub Release](https://github.com/zheliku/UnityEditorPlus/releases/tag/v0.1.0) 附件后核对了归档内的 228 个条目，解包内容与本机构建一致。四个工程均用 Unity 导入该附件，逐一验证 81 个 GUID 和所有文件内容。以下列出发布时的测试结果。
+- 本次原始截图、导入记录和测试 XML 保存在本机 `Library/EditorPlus/GitRelease/`。测试结束后还原测试工程清单、锁文件及原有设置。
+
+| Unity | Git 发行提交 `ade09f8` | Release 资源包 |
+| --- | ---: | ---: |
+| 2022.3.62f3 | 50/50 | 50/50 |
+| 6000.0.70f1 | 50/50 | 50/50 |
+| 6000.3.24f1 | 50/50 | 50/50 |
+| 6000.7.1f1 | 54/54 | 54/54 |
 
 ## 可配置的分支组合与长名称
 
