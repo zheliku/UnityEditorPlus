@@ -8,7 +8,7 @@ namespace UnityEditorPlus.Editor
     internal sealed class EditorPlusSettingsProvider : SettingsPage<GeneralSettings>
     {
         // 从 Assets 导入时没有 UPM 清单。发布工具会校验此版本与 package.json 一致。
-        internal const string Version = "0.1.0";
+        internal const string Version = "0.1.1";
 
         internal EditorPlusSettingsProvider() : base(SettingsPaths.Root,
             "Editor Plus", "Modules", "Appearance", "Colors", "Hierarchy", "Project", "Inspector") { }

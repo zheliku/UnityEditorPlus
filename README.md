@@ -1,6 +1,6 @@
 # Unity Editor Plus
 
-[![Unity 2022.3+](https://img.shields.io/badge/Unity-2022.3%2B-222C36?logo=unity)](https://unity.com/) [![v0.1.0](https://img.shields.io/badge/release-v0.1.0-17796B)](https://github.com/zheliku/UnityEditorPlus/releases/tag/v0.1.0) [![MIT](https://img.shields.io/badge/license-MIT-426B9A)](LICENSE.md)
+[![Unity 2022.3+](https://img.shields.io/badge/Unity-2022.3%2B-222C36?logo=unity)](https://unity.com/) [![v0.1.1](https://img.shields.io/badge/release-v0.1.1-17796B)](https://github.com/zheliku/UnityEditorPlus/releases/tag/v0.1.1) [![MIT](https://img.shields.io/badge/license-MIT-426B9A)](LICENSE.md)
 
 **English** · [简体中文](README.zh-CN.md)　|　[Changelog](Packages/com.zheliku.unity-editor-plus/CHANGELOG.md) · [Downloads](https://github.com/zheliku/UnityEditorPlus/releases)
 
@@ -28,7 +28,7 @@ The package ID is `com.zheliku.unity-editor-plus`. A fresh install uses the late
 
 ### 1.2 Unity asset package
 
-1. Download [UnityEditorPlus-0.1.0.unitypackage](https://github.com/zheliku/UnityEditorPlus/releases/download/v0.1.0/UnityEditorPlus-0.1.0.unitypackage) from [GitHub Releases](https://github.com/zheliku/UnityEditorPlus/releases).
+1. Download [UnityEditorPlus-0.1.1.unitypackage](https://github.com/zheliku/UnityEditorPlus/releases/download/v0.1.1/UnityEditorPlus-0.1.1.unitypackage) from [GitHub Releases](https://github.com/zheliku/UnityEditorPlus/releases).
 2. In Unity, choose **Assets → Import Package → Custom Package** and select the file.
 3. Leave all items checked and click **Import**. The extension appears under `Assets/UnityEditorPlus`.
 
@@ -53,6 +53,12 @@ In [Hierarchy settings](Docs/Images/hierarchy-settings.png), turn on **Hide Obje
 | Component icons in a narrow window | Object icons hidden, separators on |
 | --- | --- |
 | ![Four icons remain beside the shortened crane name](Docs/Images/hierarchy-long-name.png) | ![Scene icon preserved with object names aligned to the left](Docs/Images/hierarchy-guides.png) |
+
+### 2.3 Deep trees and extra columns
+
+Expand **Row C → Turbine C1 → Rotor C1**. Follow the leftmost guide down to see that Turbine C2 is a sibling of Turbine C1. The guides stay under their parent arrows when you expand the blades or show the Active, Static, Tag and Layer columns.
+
+![Expanded blades, hub and neighboring turbines in Wind Array](Docs/Images/hierarchy-wind.png)
 
 ## 3. Shortcuts
 

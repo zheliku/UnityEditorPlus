@@ -143,6 +143,7 @@ namespace UnityEditorPlus.Editor.Hierarchy
             private int _requestedSlotCount;
             private int _visibleSlotCount = -1;
             private float _nameWidth;
+            private int _visibleDepth;
             private bool _iconsHidden;
             private StyleEnum<Overflow> _originalOverflow;
             private StyleEnum<TextOverflow> _originalTextOverflow;
@@ -183,7 +184,10 @@ namespace UnityEditorPlus.Editor.Hierarchy
                 SetLeadingIconsHidden(settings._hideLeadingIcons);
                 if (settings.HasToolkitBackground)
                 {
-                    if (_backgroundLayer.parent == null) _viewItem.RowContainer.Add(_backgroundLayer);
+                    _visibleDepth = settings._treeLines ? GetVisibleDepth() : 0;
+                    // Unity 会将同一个名称单元格复用到另一行，旧行可能仍持有背景层。
+                    var container = _viewItem.RowContainer;
+                    if (_backgroundLayer.parent != container) container.Add(_backgroundLayer);
                     _backgroundLayer.MarkDirtyRepaint();
                 }
                 else
@@ -281,6 +285,16 @@ namespace UnityEditorPlus.Editor.Hierarchy
                 _componentControls.RemoveFromHierarchy();
             }
 
+            // 聚焦子树时，当前根的直接子项从第零层开始。虚拟行重绑时重新取深度。
+            private int GetVisibleDepth()
+            {
+                var view = _viewItem.View;
+                var model = view.ViewModel;
+                var root = model.GetRoot();
+                int depth = model.GetDepth(_viewItem.Node);
+                return root == view.Source.Root ? depth : depth - model.GetDepth(root) - 1;
+            }
+
             /// <summary>
             /// 根据当前行的实际缩进与位置画线。
             /// </summary>
@@ -301,10 +315,14 @@ namespace UnityEditorPlus.Editor.Hierarchy
                     EditorGUI.DrawRect(row, GeneralSettings.instance._rowColor);
                 }
                 if (settings._separators) EditorRow.DrawBackground(row, 0, false, true);
-                if (settings._treeLines && !_viewItem.View.Filtering)
+                if (settings._treeLines && _visibleDepth > 0 && !_viewItem.View.Filtering)
                 {
-                    float arrow = _backgroundLayer.WorldToLocal(_viewItem.Toggle.worldBound.center).x;
-                    HierarchyDrawer.DrawTree(row, _target.transform, arrow, 16f);
+                    var toggle = _viewItem.Toggle;
+                    float arrowX = _backgroundLayer.WorldToLocal(toggle.worldBound.center).x;
+                    float offset = toggle.parent.resolvedStyle.translate.x;
+                    var layout = TreeGuideLayout.FromToolkitRow(arrowX, offset, _visibleDepth,
+                        EditorGUIUtility.pixelsPerPoint);
+                    HierarchyDrawer.DrawTree(row, _target.transform, layout);
                 }
             }
 

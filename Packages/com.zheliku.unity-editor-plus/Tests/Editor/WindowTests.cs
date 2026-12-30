@@ -29,6 +29,100 @@ namespace UnityEditorPlus.Editor.Tests
         private const string LongName =
             "Gantry Crane · Oversized Load Control Station · North Terminal Dock 03 · Emergency Stop";
 
+        // 让第一条竖线穿过多个不同深度的行，检查整段连续性和末尾收笔。
+        [UnityTest]
+        public IEnumerator ClassicGuidesStayUnderTheParentArrow()
+        {
+            var window = (EditorWindow)ScriptableObject.CreateInstance(ClassicTreeAdapter.HierarchyWindowType);
+            yield return CheckDeepGuides(window);
+        }
+
+#if UNITY_6000_5_OR_NEWER
+        [UnityTest]
+        public IEnumerator ToolkitGuidesStayUnderTheParentArrow()
+        {
+            // 关闭再打开窗口会复用名称单元格，但它的行容器会换掉。
+            yield return CheckDeepGuides(ScriptableObject.CreateInstance<HierarchyWindow>());
+            yield return CheckDeepGuides(ScriptableObject.CreateInstance<HierarchyWindow>());
+        }
+#endif
+
+        private static IEnumerator CheckDeepGuides(EditorWindow window)
+        {
+            var root = new GameObject("Row C");
+            var lineColor = GeneralSettings.instance._lineColor;
+            try
+            {
+                Transform parent = root.transform;
+                foreach (string name in new[] { "Turbine C1", "Rotor C1", "Blade 1", "Airfoil" })
+                {
+                    var child = new GameObject(name);
+                    child.transform.SetParent(parent);
+                    parent = child.transform;
+                }
+                new GameObject("Turbine C2").transform.SetParent(root.transform);
+                GeneralSettings.instance._lineColor = Color.magenta;
+                window.ShowUtility();
+                yield return null;
+
+#if UNITY_6000_5_OR_NEWER
+                if (window is HierarchyWindow toolkit)
+                {
+                    yield return Capture(window, "toolkit-guides-closed", 420);
+                    var row = toolkit.rootVisualElement.Query<HierarchyViewItem>().ToList()
+                        .Single(item => item.Handler is HierarchyGameObjectHandler handler &&
+                            handler.GetGameObject(item.Node) == root);
+                    toolkit.View.ExpandRecursive(row.Node, HierarchyTraversalDirection.Children);
+                }
+                else
+#endif
+                {
+#if UNITY_6000_4_OR_NEWER
+                    object id = root.GetEntityId();
+#else
+                    object id = root.GetInstanceID();
+#endif
+                    window.GetType().GetMethod("SetExpandedRecursive", Flags).Invoke(window, new[] { id, true });
+                }
+
+                yield return Capture(window, window.GetType().Name + "-guides", 420);
+                var image = ProbeWindow.ReadWindowPixels(window);
+                try
+                {
+                    // 四个完整子行加末行的上半段。允许上下两端各一像素的取整差异。
+                    int expected = Mathf.RoundToInt(4.5f * 16f * EditorGUIUtility.pixelsPerPoint);
+                    Assert.That(LongestGuide(image), Is.EqualTo(expected).Within(2));
+                }
+                finally
+                {
+                    Object.DestroyImmediate(image);
+                }
+            }
+            finally
+            {
+                GeneralSettings.instance._lineColor = lineColor;
+                window.Close();
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        private static int LongestGuide(Texture2D image)
+        {
+            var pixels = image.GetPixels32();
+            int longest = 0;
+            for (int x = 0; x < image.width; x++)
+            {
+                int run = 0;
+                for (int i = x; i < pixels.Length; i += image.width)
+                {
+                    var pixel = pixels[i];
+                    run = pixel.r > 220 && pixel.g < 32 && pixel.b > 220 ? run + 1 : 0;
+                    longest = Mathf.Max(longest, run);
+                }
+            }
+            return longest;
+        }
+
         /// <summary>
         /// 点击真实窗口的物体开关和第二个同类型组件。
         /// </summary>
@@ -177,9 +271,15 @@ namespace UnityEditorPlus.Editor.Tests
                 {
                     yield return Capture(window, "toolkit-long", width);
                     var controls = Controls();
-                    var name = controls.GetFirstAncestorOfType<HierarchyViewItem>().Name;
-                    Assert.That(controls.contentRect.width, Is.GreaterThanOrEqualTo(
-                        (width == 240 ? 3 : 5) * HierarchyDrawer.SlotWidth));
+                    var row = controls.GetFirstAncestorOfType<HierarchyViewItem>();
+                    var name = row.Name;
+                    // Active、Tag 等列也会占用窗口宽度，只按名称列实际剩余空间判断。
+                    float available = row.worldBound.xMax - name.worldBound.x;
+                    int slots = Mathf.FloorToInt(controls.contentRect.width / HierarchyDrawer.SlotWidth);
+                    int requested = HierarchyDrawer.GetRequestedSlotCount(root);
+                    float fullWidth = 72f + 8f + requested * HierarchyDrawer.SlotWidth;
+                    if (available >= fullWidth) Assert.That(slots, Is.EqualTo(requested));
+                    else Assert.That(slots, Is.GreaterThanOrEqualTo(3));
                     Assert.That(name.isElided, Is.True);
                     Assert.That(name.tooltip, Is.EqualTo(LongName));
                     Assert.That(name.worldBound.xMax, Is.LessThanOrEqualTo(controls.worldBound.xMin + 1f));

@@ -44,35 +44,23 @@ namespace UnityEditorPlus.Editor.Hierarchy
             EditorRow.DrawBackground(row, y, settings._alternateRows, settings._separators);
         }
 
-        /// <summary>
-        /// 父级的最后一个子节点用折线收尾，其他节点保留往下的竖线。
-        /// </summary>
-        /// <param name="row">可见行范围。</param>
-        /// <param name="node">当前物体。</param>
-        /// <param name="arrow">折叠按钮中心的横坐标。</param>
-        /// <param name="indent">每层缩进。</param>
-        internal static void DrawTree(Rect row, Transform node, float arrow, float indent)
+        /// <summary>逐级回溯父节点，仅在还有后续兄弟时延续祖先竖线。</summary>
+        internal static void DrawTree(Rect row, Transform node, TreeGuideLayout layout)
         {
             Transform parent = node.parent;
-            arrow -= indent;
-            if (parent == null || arrow < row.xMin) return;
-
-            bool lastChild = node.GetSiblingIndex() == parent.childCount - 1;
-            EditorRow.DrawBranch(row, arrow, indent, lastChild);
-            node = parent;
-            parent = node.parent;
-            if (parent == null) return;
+            if (parent == null || layout.Indent <= 0) return;
 
             float stroke = 1f / EditorGUIUtility.pixelsPerPoint;
             Color color = GeneralSettings.instance._lineColor;
-            while (parent != null)
+            for (int distance = 1; parent != null && distance <= layout.MaxDistance; distance++)
             {
-                arrow -= indent;
-                if (arrow < row.xMin) break;
-                if (node.GetSiblingIndex() < parent.childCount - 1)
-                {
-                    EditorGUI.DrawRect(new Rect(arrow, row.y, stroke, row.height), color);
-                }
+                float x = layout.GetAncestorX(distance);
+                if (x < row.xMin) break;
+
+                bool last = node.GetSiblingIndex() == parent.childCount - 1;
+                if (distance == 1) EditorRow.DrawBranch(row, x, layout.Indent, last);
+                else if (!last) EditorGUI.DrawRect(new Rect(x, row.y, stroke, row.height), color);
+
                 node = parent;
                 parent = node.parent;
             }

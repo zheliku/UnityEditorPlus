@@ -1,6 +1,6 @@
 # Unity Editor Plus
 
-[![Unity 2022.3+](https://img.shields.io/badge/Unity-2022.3%2B-222C36?logo=unity)](https://unity.com/) [![v0.1.0](https://img.shields.io/badge/release-v0.1.0-17796B)](https://github.com/zheliku/UnityEditorPlus/releases/tag/v0.1.0) [![MIT](https://img.shields.io/badge/license-MIT-426B9A)](LICENSE.md)
+[![Unity 2022.3+](https://img.shields.io/badge/Unity-2022.3%2B-222C36?logo=unity)](https://unity.com/) [![v0.1.1](https://img.shields.io/badge/release-v0.1.1-17796B)](https://github.com/zheliku/UnityEditorPlus/releases/tag/v0.1.1) [![MIT](https://img.shields.io/badge/license-MIT-426B9A)](LICENSE.md)
 
 [English](README.md) · **简体中文**　|　[版本记录](Packages/com.zheliku.unity-editor-plus/CHANGELOG.md) · [下载](https://github.com/zheliku/UnityEditorPlus/releases)
 
@@ -28,7 +28,7 @@ https://github.com/zheliku/UnityEditorPlus.git?path=/Packages/com.zheliku.unity-
 
 ### 1.2 导入 Unity 资源包
 
-1. 从 [GitHub Releases](https://github.com/zheliku/UnityEditorPlus/releases) 下载 [UnityEditorPlus-0.1.0.unitypackage](https://github.com/zheliku/UnityEditorPlus/releases/download/v0.1.0/UnityEditorPlus-0.1.0.unitypackage)。
+1. 从 [GitHub Releases](https://github.com/zheliku/UnityEditorPlus/releases) 下载 [UnityEditorPlus-0.1.1.unitypackage](https://github.com/zheliku/UnityEditorPlus/releases/download/v0.1.1/UnityEditorPlus-0.1.1.unitypackage)。
 2. 在 Unity 中选择 **Assets → Import Package → Custom Package**，选中下载的文件。
 3. 保留全部勾选项，点击 **Import**。插件位于 `Assets/UnityEditorPlus`。
 
@@ -53,6 +53,12 @@ https://github.com/zheliku/UnityEditorPlus.git?path=/Packages/com.zheliku.unity-
 | 窄窗口中的组件 | 隐藏物体图标并开启分隔线 |
 | --- | --- |
 | ![起重机名称缩短，四个组件仍然可用](Docs/Images/hierarchy-long-name.png) | ![场景图标保留，物体名向左对齐](Docs/Images/hierarchy-guides.png) |
+
+### 2.3 多层级与多列
+
+展开 **Row C → Turbine C1 → Rotor C1**。沿着最左边的竖线向下看，Turbine C2 与 Turbine C1 同级。展开叶片或增加 Active、Static、Tag 和 Layer 列时，竖线仍对齐父节点的箭头。
+
+![风力发电场中展开的叶片、轮毂和相邻风机](Docs/Images/hierarchy-wind.png)
 
 ## 3. 快捷键
 

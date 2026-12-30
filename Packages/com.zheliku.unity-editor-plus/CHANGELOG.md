@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.1] - 2026-12-31
+
+### Fixed
+
+- Aligned Hierarchy guides with parent foldouts at every depth. The new Hierarchy uses the visible tree indentation, including when extra columns are enabled.
+- Kept guides attached to the correct row when Unity reuses cells after scrolling or reopening a Hierarchy window.
+- Corrected the one-pixel offset in the classic Hierarchy and Project trees at 150% display scaling.
+
+### Verification
+
+- Added screenshot-based checks for continuous vertical lines and branch endings, plus layout tests at five display scales.
+
 ## [0.1.0] - 2026-12-21
 
 First standalone release of Unity Editor Plus for Unity 2022.3 and Unity 6.

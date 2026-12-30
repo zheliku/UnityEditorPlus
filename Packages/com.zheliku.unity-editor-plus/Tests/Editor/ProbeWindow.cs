@@ -28,6 +28,19 @@ namespace UnityEditorPlus.Editor.Tests
 
         internal static void CaptureWindow(EditorWindow window, string directory, string name)
         {
+            var image = ReadWindowPixels(window);
+            try
+            {
+                File.WriteAllBytes(Path.Combine(directory, name + ".png"), image.EncodeToPNG());
+            }
+            finally
+            {
+                DestroyImmediate(image);
+            }
+        }
+
+        internal static Texture2D ReadWindowPixels(EditorWindow window)
+        {
             const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static |
                                        BindingFlags.Instance;
             Assembly editor = typeof(EditorWindow).Assembly;
@@ -63,13 +76,17 @@ namespace UnityEditorPlus.Editor.Tests
                 }
 
                 image.Apply();
-                File.WriteAllBytes(Path.Combine(directory, name + ".png"), image.EncodeToPNG());
+                return image;
+            }
+            catch
+            {
+                DestroyImmediate(image);
+                throw;
             }
             finally
             {
                 RenderTexture.active = previous;
                 RenderTexture.ReleaseTemporary(render);
-                DestroyImmediate(image);
             }
         }
 

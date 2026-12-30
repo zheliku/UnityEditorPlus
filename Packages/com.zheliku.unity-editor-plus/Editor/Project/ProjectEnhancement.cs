@@ -6,8 +6,6 @@ namespace UnityEditorPlus.Editor.Project
 {
     internal static class ProjectEnhancement
     {
-        private const float Indent = 14f;
-
         internal static void Configure(bool enabled)
         {
             EditorApplication.projectWindowItemOnGUI -= DrawProjectItem;
@@ -46,7 +44,7 @@ namespace UnityEditorPlus.Editor.Project
             var settings = ProjectSettings.instance;
             bool isGrid = rect.height > 24f;
             bool drawFolderStyle = settings._folderColors || settings._folderIcons;
-            bool drawTreeLines = !isGrid && settings._treeLines && rect.x >= Indent * 2f;
+            bool drawTreeLines = !isGrid && settings._treeLines && rect.x >= TreeGuideLayout.ClassicIndent * 2f;
             if (!isGrid)
             {
                 EditorRow.DrawBackground(rect, rect.y, settings._alternateRows, settings._separators);
@@ -67,7 +65,8 @@ namespace UnityEditorPlus.Editor.Project
             float size = isGrid ? Mathf.Min(rect.width, rect.height - 14f) : 16f;
             float iconLeft = isGrid ? rect.center.x - size * 0.5f : rect.x;
             var iconRect = new Rect(iconLeft, rect.y, size, size);
-            bool canExpand = settings._folderColors && !isGrid && !entry.Folder.Empty && rect.x >= Indent * 2f;
+            bool canExpand = settings._folderColors && !isGrid && !entry.Folder.Empty &&
+                rect.x >= TreeGuideLayout.ClassicIndent * 2f;
             bool isExpanded = canExpand && ProjectWindowAdapter.IsExpanded(entry.Folder.Id);
             FolderIcon.Draw(iconRect, entry.Rule, isExpanded, entry.Folder.Empty,
                 settings._folderColors, settings._folderIcons);
@@ -75,15 +74,17 @@ namespace UnityEditorPlus.Editor.Project
 
         private static void DrawTreeLines(Rect row, int depth)
         {
-            float x = row.x - Indent - 7f;
-            EditorRow.DrawBranch(row, x, Indent, false);
-            if (depth < 2 || x < Indent) return;
+            float scale = EditorGUIUtility.pixelsPerPoint;
+            var layout = TreeGuideLayout.FromClassicRow(row.x, scale);
+            EditorRow.DrawBranch(row, layout.GetAncestorX(1), layout.Indent, false);
+            if (depth < 2) return;
 
-            float stroke = 1f / EditorGUIUtility.pixelsPerPoint;
+            float stroke = 1f / scale;
             Color color = GeneralSettings.instance._lineColor;
-            for (int level = 1; level < depth && x >= Indent; level++)
+            for (int distance = 2; distance <= depth; distance++)
             {
-                x -= Indent;
+                float x = layout.GetAncestorX(distance);
+                if (x < 0) break;
                 EditorGUI.DrawRect(new Rect(x, row.y, stroke, row.height), color);
             }
         }

@@ -112,7 +112,11 @@ namespace UnityEditorPlus.Editor.Hierarchy
                 Rect row = rect;
                 row.xMin = 0;
                 HierarchyDrawer.DrawBackground(row, rect.y);
-                if (settings._treeLines) HierarchyDrawer.DrawTree(row, target.transform, rect.x - 7f, 14f);
+                if (settings._treeLines)
+                {
+                    var layout = TreeGuideLayout.FromClassicRow(rect.x, EditorGUIUtility.pixelsPerPoint);
+                    HierarchyDrawer.DrawTree(row, target.transform, layout);
+                }
             }
 
             if (settings.HasControls) HierarchyDrawer.DrawControls(target, controls);

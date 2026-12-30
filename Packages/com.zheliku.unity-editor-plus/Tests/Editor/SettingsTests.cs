@@ -12,6 +12,32 @@ namespace UnityEditorPlus.Editor.Tests
 {
     public sealed class SettingsTests : EditorTestFixture
     {
+        [TestCase(1f)]
+        [TestCase(1.25f)]
+        [TestCase(1.5f)]
+        [TestCase(1.75f)]
+        [TestCase(2f)]
+        public void DescendantsShareTheSameGuideAtEveryDepth(float scale)
+        {
+            const float origin = 53f;
+            const float step = 14f;
+            for (int depth = 2; depth <= 12; depth++)
+            {
+                float offset = Mathf.Ceil(depth * step * scale) / scale;
+                var layout = TreeGuideLayout.FromToolkitRow(origin + offset, offset, depth, scale);
+                var classic = TreeGuideLayout.FromClassicRow(origin + depth * step + 8f, scale);
+                for (int level = 1; level < depth; level++)
+                {
+                    float x = layout.GetAncestorX(depth - level);
+                    float expected = Mathf.Ceil(origin * scale) - 1f + Mathf.Ceil(level * step * scale);
+                    Assert.That(x * scale, Is.EqualTo(expected).Within(0.001f));
+                    float classicPixel = classic.GetAncestorX(depth - level) * scale;
+                    Assert.That(classicPixel, Is.EqualTo(Mathf.Floor((origin + level * step) * scale)).Within(0.001f));
+                }
+                Assert.That(layout.MaxDistance, Is.EqualTo(depth));
+            }
+        }
+
         [TestCase(119, 35, 4)]
         [TestCase(119, 64, 3)]
         [TestCase(130, 212, 4)]

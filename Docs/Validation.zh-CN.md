@@ -1,6 +1,21 @@
-# Unity Editor Plus 0.1.0 验收记录
+# Unity Editor Plus 验收记录
 
-2026-12-21 · Windows · Unity EditMode · 图形设备启用
+2026-12-31 · Windows · Unity EditMode · 图形设备启用
+
+## 0.1.1 · Hierarchy 与 Project 树线
+
+| Unity | EditMode | 树线绘制 100 次中位数 | 预热后 GC.Alloc |
+| --- | ---: | ---: | ---: |
+| 2022.3.62f3 | 56/56 | 0.79 ms | 0 |
+| 6000.0.85f2 | 56/56 | 0.83 ms | 0 |
+| 6000.3.31f1 | 56/56 | 1.15 ms | 0 |
+| 6000.7.1f1 | 61/61 | 1.19 ms | 0 |
+
+1. 共 229 项通过。按版本串行执行，6.3 使用 Test-6.3 副本和本机已安装的补丁版。性能项只计树线绘制。实拍环境为 150% 缩放，另用布局测试覆盖 100%、125%、150%、175%、200% 和最多 12 层嵌套。
+2. 在 `03 Wind Array` 展开 Row C、Turbine C1、Rotor C1 与三个叶片。多列模式下，修复前同一条主竖线落在第 98、95、92、89 个像素位置，修复后稳定在第 100 列。检查了滚动、窗口重开、图标隐藏和末级折线收尾。回归测试用高对比度线色读取真实窗口像素，核对连续竖线的长度。
+3. 传统窗口和 Project 共用校正后的箭头中心。新版窗口按实际列宽检查组件位置。对照图仅裁切、拼接并标注版本，树线由 Unity 实际渲染。
+
+[6.7 修复前后](Images/hierarchy-alignment.png) · [四版传统 Hierarchy](Images/hierarchy-versions.png) · [多列实拍](Images/hierarchy-wind.png)
 
 ## 安装与发布
 
@@ -127,7 +142,7 @@
 
 ```text
 python -B -m unittest discover -s Tools
-python Tools/release.py --unitypackage --tag v0.1.0
+python Tools/release.py --unitypackage --tag v0.1.1
 ```
 
 [发布检查工具](../Tools/release.py) 核对元数据、程序集隔离、依赖、文件类型、GUID 和文档链接。安装包位于 `Builds/`。完成暂存后，使用 `python Tools/release.py --staged --unitypackage` 比对 Git 中的包内容和图片，并检查暂存差异。插件图标、说明截图和演示模板的小图标都直接存储在 Git 中。

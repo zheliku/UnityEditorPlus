@@ -192,6 +192,9 @@ namespace UnityEditorPlus.Editor.Tests
                     var row = new Rect(48, 10, 340, 16);
                     MeasureDrawing("Project", () => ProjectEnhancement.DrawProjectItem(guid, row));
                     MeasureDrawing("Hierarchy", () => HierarchyDrawer.DrawControls(root, row));
+                    var leaf = root.transform.Find("Pilot/Camera");
+                    var guides = TreeGuideLayout.FromToolkitRow(120f, 42f, 3, EditorGUIUtility.pixelsPerPoint);
+                    MeasureDrawing("TreeLines", () => HierarchyDrawer.DrawTree(row, leaf, guides));
                     var cargo = root.transform.Find("Cargo").gameObject;
                     cargo.name = "Gantry Crane · Oversized Load Control Station · North Terminal Dock 03";
 #if UNITY_6000_4_OR_NEWER
